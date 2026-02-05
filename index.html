@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Loading</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:#0d0d0d;
+  color:#fff;
+  font-family:Arial, sans-serif;
+  text-align:center;
+}
+button{
+  padding:14px 30px;
+  font-size:18px;
+  background:#00ff99;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+.loader{
+  width:45px;
+  height:45px;
+  border:5px solid #333;
+  border-top:5px solid #00ff99;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+  display:none;
+  margin:20px 0;
+}
+@keyframes spin{
+  0%{transform:rotate(0)}
+  100%{transform:rotate(360deg)}
+}
+video{
+  width:90%;
+  max-width:500px;
+  display:none;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h2 id="title">Click Continue</h2>
+
+<div class="loader" id="loader"></div>
+
+<button id="btn">Continue</button>
+
+<video id="video" controls>
+  <!-- https://files.catbox.moe/rxr3bj.mp4 -->
+  <source src="VIDEO_LINK_HERE.mp4" type="video/mp4">
+</video>
+
+<script>
+let ads = [
+  "https://www.effectivegatecpm.com/gdgcu4yp3y?key=d70241325def51548f93819dd7f04e84",
+  "https://www.effectivegatecpm.com/ea23csdm?key=b2539b85bc44791ac6553cc9ac5d101d",
+  "https://www.effectivegatecpm.com/z4ek8we9uj?key=0e426db2861c8e6d023b0f4868558272",
+  "https://www.effectivegatecpm.com/ruy5n4yw?key=6d56fc0d161dfe5ae3dfcf81b10bbb71",
+  "https://www.effectivegatecpm.com/wtf4gpjv?key=bfe8c90aeca9419fdb3ed450eca085d5",
+  "https://www.effectivegatecpm.com/mxrwggjmt?key=7c15d2d05ebe02e3e49d3cea320cf6ae",
+  "https://www.effectivegatecpm.com/i11w4rhep?key=bac04ff9c798e63a5e5f7762e34e7a8b",
+  "https://www.effectivegatecpm.com/i309xith3h?key=eb399de32e790bb2328fe26b12d1b065",
+  "https://www.effectivegatecpm.com/k1q7xbhst?key=82ddde64515aed7f1bc7e2238aa705f1",
+  "https://www.effectivegatecpm.com/qhum5844?key=ed3e382caa78a6ed3e9359d91040555d"
+];
+
+let step = 0;
+
+let btn = document.getElementById("btn");
+let loader = document.getElementById("loader");
+let title = document.getElementById("title");
+let video = document.getElementById("video");
+
+btn.onclick = function(){
+
+  if(step < ads.length){
+
+    // button hide + loader show
+    btn.style.display = "none";
+    loader.style.display = "block";
+    title.innerText = "Loading ad " + (step + 1) + " of 10";
+
+    // ad new tab me open
+    window.open(ads[step], "_blank");
+
+    // fake loading
+    setTimeout(function(){
+      loader.style.display = "none";
+      btn.style.display = "inline-block";
+      title.innerText = "Click Continue";
+      step++;
+    }, 1500);
+
+  } else {
+
+    // all ads done → show video
+    btn.style.display = "none";
+    loader.style.display = "none";
+    title.innerText = "Video Ready";
+    video.style.display = "block";
+    video.play();
+  }
+
+};
+</script>
+
+</body>
+</html>
